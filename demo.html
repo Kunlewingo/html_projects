@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<p id="Demo">This is paragraph 1.</p>
+<p id="demo">This is paragraph 2.</p>
+
+<script>
+// // Only paragraph 2 will be overwritten
+// document.getElementById("demo").innerHTML = "HELLO.";
+
+//We want this function to take the sum of the numbers passed to it
+//It can be called as sum(1, 2, 3) or sum([1, 2, 3]) and should give 6
+function sum(...arguments) {
+if (arguments.length === 1) {
+const [firstArg] = arguments
+if (firstArg instanceof Array) { //firstArg is something like [1, 2, 3]
+return sum(...firstArg) //calls sum(1, 2, 3)
+}
+}
+return arguments.reduce((a, b) => a + b)
+}
+console.log(sum(1, 2, 3)) //6
+console.log(sum([1, 2, 3])) //6
+console.log(sum(4)) //4
+</script>
+
+</body>
+</html>
